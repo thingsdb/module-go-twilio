@@ -1,7 +1,7 @@
 {
-    "$schema": 3,
+    "schema": 3,
     "doc": "https://github.com/thingsdb/module-go-twilio#readme",
-    "version": "3.0.0",
+    "version": "3.0.1",
     "main": {
         "linux/386": "bin/twilio_linux_386.bin",
         "linux/amd64": "bin/twilio_linux_amd64.bin",
