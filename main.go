@@ -22,6 +22,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -29,10 +30,10 @@ import (
 	twiml "github.com/homie-dev/gotwiml/twiml"
 	attr "github.com/homie-dev/gotwiml/twiml/attr"
 	voice "github.com/homie-dev/gotwiml/twiml/attr/const/voice"
-	timod "github.com/thingsdb/go-timod"
+	timod "github.com/thingsdb/go-timod/v2"
 	twilio "github.com/twilio/twilio-go"
 	api "github.com/twilio/twilio-go/rest/api/v2010"
-	msgpack "github.com/vmihailenco/msgpack"
+	msgpack "github.com/vmihailenco/msgpack/v5"
 )
 
 type confTwilio struct {
@@ -228,15 +229,13 @@ func handler(buf *timod.Buffer, quit chan bool) {
 
 				err := msgpack.Unmarshal(pkg.Data, &conf)
 				if err != nil {
-					log.Println("Missing or invalid Twilio configuration")
-					timod.WriteConfErr()
+					timod.WriteConfErr(errors.New("missing or invalid Twilio configuration"))
 					break
 				}
 
 				err = handleConf(&conf)
 				if err != nil {
-					log.Println(err.Error())
-					timod.WriteConfErr()
+					timod.WriteConfErr(err)
 					break
 				}
 

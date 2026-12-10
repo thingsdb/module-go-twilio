@@ -1,6 +1,7 @@
 {
+    "schema": 3,
     "doc": "https://github.com/thingsdb/module-go-twilio#readme",
-    "version": "0.1.4",
+    "version": "3.0.3",
     "main": {
         "linux/386": "bin/twilio_linux_386.bin",
         "linux/amd64": "bin/twilio_linux_amd64.bin",
@@ -14,21 +15,35 @@
     },
     "exposes": {
         "call": {
-            "doc": "Make a Voice call",
+            "doc": "Make a voice call.\n\n// Example:\ntwilio.call({\n    body: 'Hello world!',\n    to: '+310612345678',\n    from: '+310687654321',\n});\n",
             "defaults": {
                 "deep": 1,
                 "load": true
             },
-            "argmap": ["call"]
+            "argmap": [
+                "call"
+            ]
         },
         "message": {
-            "doc": "Sent a SMS or WhatsApp message",
+            "doc": "Send an SMS or WhatsApp message.\n\n// SMS Example:\ntwilio.message({\n    body: 'Hello world!',\n    to: '+310612345678',\n    from: '+310687654321',\n});\n\n// WhatsApp Example:\ntwilio.message({\n    sid: 'HXXXXXXXXXXX',\n    variables: JSON.stringify({\n        1: 'coupon_code',\n        2: 'docs',\n        3: 'images/library-logo-resource2x.width-1000.png',\n    }),\n    to: 'whatsapp:+310612345678',\n    from: 'whatsapp:+310687654321',\n});\n",
             "defaults": {
                 "deep": 1,
                 "load": true
             },
-            "argmap": ["message"]
+            "argmap": [
+                "message"
+            ]
         }
-
+    },
+    "conf_hint": {
+        "TWILIO_ACCOUNT_SID": {
+            "doc": "Find your Account SID at https://www.twilio.com/console.",
+            "type": "str"
+        },
+        "TWILIO_AUTH_TOKEN": {
+            "doc": "Find your Auth Token at https://www.twilio.com/console.",
+            "type": "str",
+            "hidden": true
+        }
     }
 }
