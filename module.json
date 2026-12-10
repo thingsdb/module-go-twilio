@@ -1,7 +1,7 @@
 {
     "schema": 3,
     "doc": "https://github.com/thingsdb/module-go-twilio#readme",
-    "version": "3.0.2",
+    "version": "3.0.3",
     "main": {
         "linux/386": "bin/twilio_linux_386.bin",
         "linux/amd64": "bin/twilio_linux_amd64.bin",
@@ -15,7 +15,7 @@
     },
     "exposes": {
         "call": {
-            "doc": "Make a voice call.\n\nExample:\ntwilio.call({\n    body: 'Hello world!',\n    to: '+310612345678',\n    from: '+310687654321',\n});\n",
+            "doc": "Make a voice call.\n\n// Example:\ntwilio.call({\n    body: 'Hello world!',\n    to: '+310612345678',\n    from: '+310687654321',\n});\n",
             "defaults": {
                 "deep": 1,
                 "load": true
@@ -25,7 +25,7 @@
             ]
         },
         "message": {
-            "doc": "Send an SMS or WhatsApp message.\n\nSMS Example:\ntwilio.message({\n    body: 'Hello world!',\n    to: '+310612345678',\n    from: '+310687654321',\n});\n\nWhatsApp Example:\ntwilio.message({\n    sid: 'HXXXXXXXXXXX',\n    variables: JSON.stringify({\n        1: 'coupon_code',\n        2: 'docs',\n        3: 'images/library-logo-resource2x.width-1000.png',\n    }),\n    to: 'whatsapp:+310612345678',\n    from: 'whatsapp:+310687654321',\n});\n",
+            "doc": "Send an SMS or WhatsApp message.\n\n// SMS Example:\ntwilio.message({\n    body: 'Hello world!',\n    to: '+310612345678',\n    from: '+310687654321',\n});\n\n// WhatsApp Example:\ntwilio.message({\n    sid: 'HXXXXXXXXXXX',\n    variables: JSON.stringify({\n        1: 'coupon_code',\n        2: 'docs',\n        3: 'images/library-logo-resource2x.width-1000.png',\n    }),\n    to: 'whatsapp:+310612345678',\n    from: 'whatsapp:+310687654321',\n});\n",
             "defaults": {
                 "deep": 1,
                 "load": true
